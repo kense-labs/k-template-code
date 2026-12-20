@@ -1,7 +1,7 @@
 namespace template_code;
 
 import std;
-import .internal.core;
+import .internal.template_code_core;
 
 struct CodeEmitter {
     buf:        u8[..255] = "",
@@ -20,7 +20,7 @@ fn code_diagnostic(rc: i64) -> const u8[:] {
 
 fn append_line(em: CodeEmitter&, text: const u8[:]) -> i64 {
     var tmp = str(em.buf[..]);
-    core::append_spaces(tmp, em.indent * em.step);
+    template_code_core::append_spaces(tmp, em.indent * em.step);
     tmp.append(text);
     tmp.push(10);
     if tmp.len > 255 {
