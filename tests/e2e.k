@@ -9,5 +9,15 @@ fn main() {
     em.indent = 3;
     let rc_d = template_code::emit_block(em, "if ok", "x();");
     assert(rc_d == 1 && template_code::code_diagnostic(rc_d) == "indent_depth_exceeded");
+
+    // Indent underflow, buffer overflow & diagnostics
+    var em_u = template_code::CodeEmitter { indent: -1, step: 2, max_indent: 3, .. };
+    let rc_u = template_code::emit_block(em_u, "fn f()", "");
+    assert(rc_u == 2 && template_code::code_diagnostic(rc_u) == "indent_underflow");
+    var em_big = template_code::CodeEmitter { step: 2, max_indent: 3, .. };
+    var big: u8[>..] = [];
+    for i in 250 { big.push(97); }
+    let rc_o = template_code::emit_block(em_big, "fn g()", big[..]);
+    assert(rc_o == 3 && template_code::code_diagnostic(rc_o) == "buffer_overflow");
     print("E2E OK");
 }
