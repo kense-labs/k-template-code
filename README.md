@@ -1,6 +1,6 @@
 # k-template-code
 
-K0373 · 源码缩进输出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0373 · 源码缩进输出 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 源码缩进块输出器，跟踪缩进层级、块起止花括号配对与缩进深度上限，防止缩进下溢与超深嵌套。
 
@@ -11,7 +11,7 @@ K0373 · 源码缩进输出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_code;`：
 
 ```sh
-k add kense-labs/k-template-code --version "^0.1.0"
+k add kense-labs/k-template-code --version "^0.1.1"
 k lock
 k audit
 ```
