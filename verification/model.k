@@ -25,4 +25,17 @@ fn main() {
             }
         }
     }
+
+    // Exercise indent_push, indent_pop, append_blank_line, reset
+    var em2 = template_code::CodeEmitter { step: 2, max_indent: 2, .. };
+    let p1 = template_code::indent_push(em2);
+    let l1 = template_code::append_line(em2, "a();");
+    let b1 = template_code::append_blank_line(em2);
+    let q1 = template_code::indent_pop(em2);
+    law(idx, true, p1 == 0 && l1 == 0 && b1 == 0 && q1 == 0, em2.lines == 2 && em2.indent == 0);
+    idx += 1;
+
+    template_code::reset(em2);
+    let q2 = template_code::indent_pop(em2);
+    law(idx, false, q2 == 0, em2.lines == 0 && q2 == 2);
 }

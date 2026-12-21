@@ -2,8 +2,21 @@ namespace template_code_core;
 
 import std;
 
-inline fn append_spaces(dst: u8[>..]&, n: i64) {
-    for i in n {
-        dst.push(32);
+inline fn append_spaces_fixed(dst: u8[..255]&, n: i64) {
+    var rem = n;
+    while rem >= 8 {
+        dst.append("        ");
+        rem -= 8;
+    }
+    if rem >= 4 {
+        dst.append("    ");
+        rem -= 4;
+    }
+    if rem >= 2 {
+        dst.append("  ");
+        rem -= 2;
+    }
+    if rem == 1 {
+        dst.append(" ");
     }
 }

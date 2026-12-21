@@ -3,8 +3,13 @@
 建议导入名为 `template_code`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-emit_block(input, options) -> Result
-code_diagnostic(error) -> Diagnostic
+emit_block(em, header, body_line) -> i64
+append_line(em, text) -> i64
+append_blank_line(em) -> i64
+indent_push(em) -> i64
+indent_pop(em) -> i64
+reset(em)
+code_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

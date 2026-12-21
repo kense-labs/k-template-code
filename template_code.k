@@ -18,15 +18,45 @@ inline fn code_diagnostic(rc: i64) -> const u8[:] {
     return "buffer_overflow";
 }
 
-inline fn append_line(em: CodeEmitter&, text: const u8[:]) -> i64 {
-    var tmp = str(em.buf[..]);
-    template_code_core::append_spaces(tmp, em.indent * em.step);
-    tmp.append(text);
-    tmp.push(10);
-    if tmp.len > 255 {
+inline fn reset(em: CodeEmitter&) {
+    em.buf = "";
+    em.indent = 0;
+    em.lines = 0;
+}
+
+inline fn indent_push(em: CodeEmitter&) -> i64 {
+    if em.indent >= em.max_indent {
+        return 1;
+    }
+    em.indent += 1;
+    return 0;
+}
+
+inline fn indent_pop(em: CodeEmitter&) -> i64 {
+    if em.indent <= 0 {
+        return 2;
+    }
+    em.indent -= 1;
+    return 0;
+}
+
+inline fn append_blank_line(em: CodeEmitter&) -> i64 {
+    if em.buf.len + 1 > 255 {
         return 3;
     }
-    em.buf = tmp[..];
+    em.buf.append("\n");
+    em.lines += 1;
+    return 0;
+}
+
+inline fn append_line(em: CodeEmitter&, text: const u8[:]) -> i64 {
+    let sp = if em.indent > 0 && em.step > 0 { em.indent * em.step } else { 0 };
+    if em.buf.len + sp + text.len + 1 > 255 {
+        return 3;
+    }
+    template_code_core::append_spaces_fixed(em.buf, sp);
+    em.buf.append(text);
+    em.buf.append("\n");
     em.lines += 1;
     return 0;
 }
@@ -35,10 +65,15 @@ inline fn emit_block(em: CodeEmitter&, header: const u8[:], body_line: const u8[
     if em.indent >= em.max_indent {
         return 1;
     }
-    var h = str(header);
-    h.append(" {");
-    let rc1 = append_line(em, h[..]);
-    if rc1 != 0 { return rc1; }
+    let sp = if em.indent > 0 && em.step > 0 { em.indent * em.step } else { 0 };
+    if em.buf.len + sp + header.len + 3 > 255 {
+        return 3;
+    }
+    template_code_core::append_spaces_fixed(em.buf, sp);
+    em.buf.append(header);
+    em.buf.append(" {\n");
+    em.lines += 1;
+
     em.indent += 1;
     if body_line.len > 0 {
         let rc2 = append_line(em, body_line);

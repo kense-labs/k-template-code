@@ -2,6 +2,14 @@
 
 All notable changes to `k-template-code` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `reset`, `indent_push`, `indent_pop`, and `append_blank_line`.
+
+### Changed
+- Write directly into `CodeEmitter.buf` without intermediate heap allocations.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
