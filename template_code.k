@@ -11,14 +11,14 @@ struct CodeEmitter {
     lines:      i64       = 0,
 }
 
-fn code_diagnostic(rc: i64) -> const u8[:] {
+inline fn code_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "indent_depth_exceeded"; }
     if rc == 2 { return "indent_underflow"; }
     return "buffer_overflow";
 }
 
-fn append_line(em: CodeEmitter&, text: const u8[:]) -> i64 {
+inline fn append_line(em: CodeEmitter&, text: const u8[:]) -> i64 {
     var tmp = str(em.buf[..]);
     template_code_core::append_spaces(tmp, em.indent * em.step);
     tmp.append(text);
@@ -31,7 +31,7 @@ fn append_line(em: CodeEmitter&, text: const u8[:]) -> i64 {
     return 0;
 }
 
-fn emit_block(em: CodeEmitter&, header: const u8[:], body_line: const u8[:]) -> i64 {
+inline fn emit_block(em: CodeEmitter&, header: const u8[:], body_line: const u8[:]) -> i64 {
     if em.indent >= em.max_indent {
         return 1;
     }
