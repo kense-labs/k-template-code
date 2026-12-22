@@ -2,7 +2,14 @@
   "scope": "源码缩进块输出器，跟踪缩进层级、块起止花括号配对与缩进深度上限，防止缩进下溢与超深嵌套。",
   "domain": "覆盖不同缩进步长 (2/4)、块嵌套深度、下溢关闭与超深限制共 32 组样本。",
   "mutant": [
-    "if em.indent >= em.max_indent {",
-    "if em.indent >= em.max_indent + 32 {"
-  ]
+    "inline fn emit_block(em: CodeEmitter&, header: const u8[:], body_line: const u8[:]) -> i64 {\n    if em.indent >= em.max_indent {\n        return 1;",
+    "inline fn emit_block(em: CodeEmitter&, header: const u8[:], body_line: const u8[:]) -> i64 {\n    if em.indent >= em.max_indent + 32 {\n        return 1;"
+  ],
+  "verifiedBounds": {
+    "full": 26,
+    "prefix": 25,
+    "previousFull": 24,
+    "previousSource": "870b3a48dc41d9cd92fec7a5a9c4fea73cc5f686",
+    "preservedRowsSha256": "ea4a267b4b8ff3683049267526ba5c53aa129e47cb999adb772f6f384127ae28"
+  }
 }
